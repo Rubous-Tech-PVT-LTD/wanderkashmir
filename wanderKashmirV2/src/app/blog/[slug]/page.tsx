@@ -8,6 +8,8 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { marked } from "marked";
 import { JsonLd } from "@/components/JsonLd";
+import BlogBentoGallery from "@/components/blog/BlogBentoGallery";
+import { parseBlogGallery } from "@/lib/blog/galleryValidation";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -101,6 +103,7 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
   const parsedContent = page.content
     ? await marked.parse(page.content, { breaks: true, gfm: true })
     : "";
+  const bentoGallery = parseBlogGallery(page.gallery);
 
   const baseUrl = "https://www.wanderkashmir.com";
   const canonicalUrl = `${baseUrl}/blog/${page.slug}`;
@@ -246,6 +249,11 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
               dangerouslySetInnerHTML={{ __html: parsedContent }}
             />
           </article>
+        )}
+
+        {/* Editorial Bento Gallery */}
+        {bentoGallery.enabled && bentoGallery.items.length > 0 && (
+          <BlogBentoGallery gallery={bentoGallery} />
         )}
 
         {/* FAQs Section */}

@@ -13,6 +13,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { updateSeoLandingPageAction, deleteSeoLandingPageAction } from "@/actions/adminSeo";
+import BlogBentoGalleryField from "@/components/admin/seo/BlogBentoGalleryField";
+import { parseBlogGallery, type BlogBentoGalleryConfig } from "@/lib/blog/galleryValidation";
 import {
   AdminPageHeader,
   AdminToastBanner,
@@ -39,6 +41,7 @@ interface SeoDetailPageData {
   validationReport: unknown;
   gscInitialMetrics: unknown;
   faqs?: unknown;
+  gallery?: unknown;
   places?: Array<{
     id: string;
     displayOrder: number;
@@ -77,6 +80,9 @@ export default function SeoDetailForm({ page }: SeoDetailFormProps) {
   const [content, setContent] = useState(page.content || "");
   const [imageUrl, setImageUrl] = useState(page.imageUrl || "");
   const [workflowState, setWorkflowState] = useState(page.workflowState || "DRAFT");
+  const [gallery, setGallery] = useState<BlogBentoGalleryConfig>(() =>
+    parseBlogGallery(page.gallery)
+  );
 
   const [faqs, setFaqs] = useState<Array<{ question: string; answer: string }>>(() => {
     if (Array.isArray(page.faqs)) {
@@ -109,6 +115,7 @@ export default function SeoDetailForm({ page }: SeoDetailFormProps) {
         imageUrl: imageUrl.trim() || null,
         workflowState: workflowState as SeoWorkflowState,
         faqs: faqs.filter((f) => f.question.trim().length > 0 || f.answer.trim().length > 0),
+        ...(page.type === "BLOG" ? { gallery } : {}),
       });
 
       if (res.success) {
@@ -318,6 +325,10 @@ export default function SeoDetailForm({ page }: SeoDetailFormProps) {
               />
             </div>
           </div>
+
+          {page.type === "BLOG" && (
+            <BlogBentoGalleryField value={gallery} onChange={setGallery} />
+          )}
 
           {/* Structured FAQs (Preserved & Editable) */}
           <div className="bg-white border border-slate-200/90 rounded-md p-5 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">

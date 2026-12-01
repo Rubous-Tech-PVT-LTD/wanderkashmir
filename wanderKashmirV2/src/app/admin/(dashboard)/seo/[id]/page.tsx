@@ -49,6 +49,7 @@ export default async function SeoDetailPage({
         seoResearch: page.seoResearch,
         seoStrategy: page.seoStrategy,
         faqs: page.faqs,
+        gallery: page.gallery,
         validationReport: page.validationReport,
         gscInitialMetrics: page.gscInitialMetrics,
         places: page.places,

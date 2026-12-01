@@ -3,7 +3,7 @@
 import prisma from "@/lib/prisma";
 import { getAdminOrEditorSession } from "@/lib/admin/auth";
 import { revalidatePath } from "next/cache";
-import { SeoWorkflowState } from "@prisma/client";
+import { Prisma, SeoWorkflowState } from "@prisma/client";
 import {
   generateSeoContentDraft,
   saveGeneratedDraft,
@@ -15,6 +15,7 @@ import {
   validateSeoLandingPageDraft,
   SeoValidationReport,
 } from "@/lib/admin/seoValidation";
+import { validateBlogGalleryData } from "@/lib/blog/galleryValidation";
 
 export interface SeoLandingPageUpdateInput {
   title: string;
@@ -25,6 +26,7 @@ export interface SeoLandingPageUpdateInput {
   imageUrl?: string | null;
   workflowState: SeoWorkflowState;
   faqs?: unknown;
+  gallery?: unknown;
 }
 
 export interface ActionResult<T = unknown> {
@@ -218,6 +220,18 @@ export async function updateSeoLandingPageAction(
       }
     }
 
+    let validatedGalleryPayload: Prisma.InputJsonValue | undefined = undefined;
+    if (currentPage.type === "BLOG" && input.gallery !== undefined) {
+      const galleryCheck = validateBlogGalleryData(input.gallery);
+      if (!galleryCheck.valid) {
+        return {
+          success: false,
+          error: galleryCheck.errors[0] || "Invalid Bento Gallery configuration.",
+        };
+      }
+      validatedGalleryPayload = JSON.parse(JSON.stringify(galleryCheck.data)) as Prisma.InputJsonValue;
+    }
+
     // Whitelist update payload
     const updated = await prisma.seoLandingPage.update({
       where: { id },
@@ -230,6 +244,7 @@ export async function updateSeoLandingPageAction(
         imageUrl: input.imageUrl?.trim() || null,
         workflowState: input.workflowState,
         faqs: input.faqs ? JSON.parse(JSON.stringify(input.faqs)) : undefined,
+        ...(validatedGalleryPayload !== undefined ? { gallery: validatedGalleryPayload } : {}),
       },
       select: { id: true, slug: true },
     });
