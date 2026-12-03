@@ -179,11 +179,6 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
       <Navbar />
 
       <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-16">
-        {/* Hero Bento Gallery */}
-        {bentoGallery.enabled && bentoGallery.items.length > 0 && (
-          <BlogBentoGallery gallery={bentoGallery} showHeading={false} isHero />
-        )}
-
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto whitespace-nowrap pb-1">
           <Link href="/" className="hover:text-emerald-700 transition-colors">
@@ -229,6 +224,11 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
             </p>
           )}
         </header>
+
+        {/* Hero Bento Gallery */}
+        {bentoGallery.enabled && bentoGallery.items.length > 0 && (
+          <BlogBentoGallery gallery={bentoGallery} showHeading={false} isHero />
+        )}
 
         {/* Article Body */}
         {parsedContent && (
