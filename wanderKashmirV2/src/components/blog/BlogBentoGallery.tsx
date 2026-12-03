@@ -9,6 +9,8 @@ import { isValidImageUrl } from "@/lib/places/galleryValidation";
 interface BlogBentoGalleryProps {
   gallery: BlogBentoGalleryConfig;
   heading?: string;
+  showHeading?: boolean;
+  isHero?: boolean;
 }
 
 function getOrderedGalleryItems(items: BlogGalleryImage[]): BlogGalleryImage[] {
@@ -23,17 +25,19 @@ function getOrderedGalleryItems(items: BlogGalleryImage[]): BlogGalleryImage[] {
 function getBentoTileClasses(item: BlogGalleryImage, index: number): string {
   const size = item.size || (index === 0 ? "large" : index < 3 ? "medium" : "small");
   if (size === "large") {
-    return "col-span-2 md:col-span-4 md:row-span-2 min-h-[220px] sm:min-h-[260px] md:min-h-0";
+    return "col-span-2 md:col-span-4 md:row-span-2 h-[220px] sm:h-[260px] md:h-auto";
   }
   if (size === "medium") {
-    return "col-span-2 sm:col-span-1 md:col-span-2 md:row-span-1 min-h-[170px] md:min-h-0";
+    return "col-span-2 sm:col-span-1 md:col-span-2 md:row-span-1 h-[170px] md:h-auto";
   }
-  return "col-span-1 md:col-span-2 md:row-span-1 min-h-[150px] md:min-h-0";
+  return "col-span-1 md:col-span-2 md:row-span-1 h-[155px] md:h-auto";
 }
 
 export default function BlogBentoGallery({
   gallery,
   heading = "Photo Gallery",
+  showHeading = true,
+  isHero = false,
 }: BlogBentoGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -79,13 +83,15 @@ export default function BlogBentoGallery({
   const activeItem = lightboxIndex !== null ? orderedItems[lightboxIndex] : null;
 
   return (
-    <section aria-label={heading} className="my-10">
-      <div className="flex items-baseline justify-between mb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">{heading}</h2>
-        <span className="text-xs font-medium text-slate-500">
-          {orderedItems.length} photo{orderedItems.length === 1 ? "" : "s"}
-        </span>
-      </div>
+    <section aria-label={heading} className={isHero ? "mb-8" : "my-10"}>
+      {showHeading && (
+        <div className="flex items-baseline justify-between mb-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">{heading}</h2>
+          <span className="text-xs font-medium text-slate-500">
+            {orderedItems.length} photo{orderedItems.length === 1 ? "" : "s"}
+          </span>
+        </div>
+      )}
 
       {/* Layout 1: Bento Grid (Default) */}
       {gallery.layout === "bento" && (
@@ -102,13 +108,14 @@ export default function BlogBentoGallery({
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
                 aria-label={`View image: ${item.alt || `Photo ${idx + 1}`}`}
-                className="relative w-full h-full block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                className="absolute inset-0 w-full h-full block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
                 <Image
                   src={item.url}
                   alt={item.alt}
                   fill
-                  loading="lazy"
+                  priority={isHero && idx === 0}
+                  loading={isHero && idx === 0 ? undefined : "lazy"}
                   sizes={
                     item.size === "large" || idx === 0
                       ? "(max-width: 768px) 100vw, 66vw"

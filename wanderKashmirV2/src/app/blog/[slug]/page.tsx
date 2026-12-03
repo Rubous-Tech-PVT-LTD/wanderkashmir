@@ -179,6 +179,11 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
       <Navbar />
 
       <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-16">
+        {/* Hero Bento Gallery */}
+        {bentoGallery.enabled && bentoGallery.items.length > 0 && (
+          <BlogBentoGallery gallery={bentoGallery} showHeading={false} isHero />
+        )}
+
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto whitespace-nowrap pb-1">
           <Link href="/" className="hover:text-emerald-700 transition-colors">
@@ -225,17 +230,6 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
           )}
         </header>
 
-        {/* Featured Image */}
-        {page.imageUrl && (
-          <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-md mb-12 bg-slate-100 relative">
-            <img
-              src={page.imageUrl}
-              alt={page.h1Heading || page.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
-
         {/* Article Body */}
         {parsedContent && (
           <article className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-10 md:p-12 mb-12">
@@ -249,11 +243,6 @@ export default async function BlogArticlePage({ params }: BlogPageProps) {
               dangerouslySetInnerHTML={{ __html: parsedContent }}
             />
           </article>
-        )}
-
-        {/* Editorial Bento Gallery */}
-        {bentoGallery.enabled && bentoGallery.items.length > 0 && (
-          <BlogBentoGallery gallery={bentoGallery} />
         )}
 
         {/* FAQs Section */}
