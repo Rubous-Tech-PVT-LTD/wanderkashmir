@@ -10,6 +10,7 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { JsonLd } from "@/components/JsonLd";
+import { SeoCtaBanner } from "@/components/SeoCtaBanner";
 import TourBentoGallery from "@/components/tours/TourBentoGallery";
 import { DynamicSectionRenderer } from "@/components/destinations/DynamicSectionRenderer";
 
@@ -619,6 +620,9 @@ export default async function DestinationSeoPage({ params }: { params: Promise<{
             </div>
           )}
         </div>
+
+        {/* CTA Banner */}
+        <SeoCtaBanner />
       </main>
 
       <Footer />

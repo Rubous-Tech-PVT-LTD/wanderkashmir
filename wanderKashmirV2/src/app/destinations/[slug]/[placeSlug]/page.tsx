@@ -23,6 +23,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { SeoCtaBanner } from "@/components/SeoCtaBanner";
 import prisma from "@/lib/prisma";
 import { GalleryImageItem, validateGalleryData } from "@/lib/places/galleryValidation";
 
@@ -1198,6 +1199,9 @@ export default async function PlaceEntityPage({
             </div>
           )}
         </section>
+
+        {/* CTA Banner */}
+        <SeoCtaBanner />
 
         {/* ── Back Navigation ─────────────────────────────────────────────── */}
         <div className="pt-6 border-t border-[var(--season-border,#E5E7EB)] flex items-center justify-between flex-wrap gap-4">
